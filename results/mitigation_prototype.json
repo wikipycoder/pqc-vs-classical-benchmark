@@ -1,0 +1,17 @@
+{
+  "messages": 1000,
+  "tampered_sent": 20,
+  "accepted": 979,
+  "rejected": 20,
+  "all_tampered_rejected": true,
+  "unchecked_at_end": 1,
+  "avg_msg_bytes": 1023.6,
+  "plain_msg_bytes": 397,
+  "signed_msg_bytes_with_cert": 6663,
+  "sender_us_median": 6.0,
+  "sender_us_mean": 40.3,
+  "sender_us_p99": 674.3,
+  "receiver_us_median": 7.8,
+  "receiver_us_mean": 18.2,
+  "receiver_us_p99": 123.4
+}

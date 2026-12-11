@@ -1,0 +1,6 @@
+scheme,family,avg_msg_bytes,load_pct_20_vehicles,load_pct_50_vehicles,load_pct_100_vehicles,load_pct_200_vehicles,extra_auth_delay_ms,delay_share_of_budget_pct
+"ECDSA P-256, every message signed (today)",Classical,405.9,10.8,27.1,54.1,108.2,0,0
+"ML-DSA-44, every message signed",Post-quantum,3125.4,83.3,208.4,416.7,833.4,0,0
+"ML-DSA-44, every message signed, cert every 5 s",Post-quantum,2823.5,75.3,188.2,376.5,752.9,0,0
+ML-DSA-44 once per second + HMAC chain,Post-quantum,1023.6,27.3,68.2,136.5,273.0,100.0,100
+"ML-DSA-44 once per second + HMAC chain, cert every 5 s",Post-quantum,721.0,19.2,48.1,96.1,192.3,100.0,100

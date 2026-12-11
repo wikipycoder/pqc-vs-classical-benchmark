@@ -1,40 +1,46 @@
 type,algorithm,family,operation,n,median_us,mean_us,p95_us,p99_us,min_us
-KEM,ML-KEM-768,Post-quantum,keygen,1000,237.6,255.57,353.3,483.5,221.0
-KEM,ML-KEM-768,Post-quantum,encaps,1000,51.1,56.26,89.1,125.2,50.1
-KEM,ML-KEM-768,Post-quantum,decaps,1000,75.8,80.86,109.8,171.2,75.3
-KEM,ML-KEM-1024,Post-quantum,keygen,1000,331.25,345.8,455.5,600.8,310.5
-KEM,ML-KEM-1024,Post-quantum,encaps,1000,70.25,75.36,113.8,156.9,67.4
-KEM,ML-KEM-1024,Post-quantum,decaps,1000,100.9,107.37,146.6,215.0,100.1
-KEM,X25519,Classical,keygen,1000,47.7,52.45,84.1,124.3,45.2
-KEM,X25519,Classical,encaps,1000,80.5,85.17,118.9,161.3,78.9
-KEM,X25519,Classical,decaps,1000,37.3,39.68,58.3,78.3,37.1
-KEM,ECDH P-256,Classical,keygen,1000,26.7,28.79,46.2,61.2,23.7
-KEM,ECDH P-256,Classical,encaps,1000,86.2,95.14,146.9,203.0,82.0
-KEM,ECDH P-256,Classical,decaps,1000,90.45,97.38,145.0,195.4,86.9
-KEM,RSA-2048 (OAEP),Classical,keygen,103,45714.0,49008.01,100235.2,120305.4,9227.8
-KEM,RSA-2048 (OAEP),Classical,encaps,1000,32.9,36.25,59.9,83.6,30.9
-KEM,RSA-2048 (OAEP),Classical,decaps,1000,568.45,621.41,949.0,1153.7,527.6
-KEM,RSA-3072 (OAEP),Classical,keygen,27,153956.4,186380.56,397330.4,405091.2,34939.3
-KEM,RSA-3072 (OAEP),Classical,encaps,1000,50.4,54.0,80.0,113.1,48.9
-KEM,RSA-3072 (OAEP),Classical,decaps,1000,1622.2,1692.93,2113.4,2489.1,1564.0
-Signature,ML-DSA-44,Post-quantum,keygen,1000,99.4,105.71,154.2,202.9,92.3
-Signature,ML-DSA-44,Post-quantum,sign,1000,176.7,236.05,532.1,783.5,99.7
-Signature,ML-DSA-44,Post-quantum,verify,1000,65.8,70.26,103.8,139.3,64.4
-Signature,ML-DSA-65,Post-quantum,keygen,1000,175.95,189.22,261.2,377.9,171.1
-Signature,ML-DSA-65,Post-quantum,sign,1000,300.2,381.36,823.1,1230.6,153.7
-Signature,ML-DSA-65,Post-quantum,verify,1000,108.6,116.45,167.4,228.4,105.8
-Signature,ML-DSA-87,Post-quantum,keygen,1000,239.7,254.84,337.0,457.6,233.4
-Signature,ML-DSA-87,Post-quantum,sign,1000,390.7,488.98,1039.9,1445.3,246.4
-Signature,ML-DSA-87,Post-quantum,verify,1000,186.0,198.37,277.3,376.2,183.6
-Signature,ECDSA P-256,Classical,keygen,1000,26.3,29.78,53.1,77.0,23.8
-Signature,ECDSA P-256,Classical,sign,1000,36.8,40.6,64.0,90.8,34.5
-Signature,ECDSA P-256,Classical,verify,1000,74.1,78.71,103.9,146.4,73.2
-Signature,Ed25519,Classical,keygen,1000,45.4,50.78,82.1,111.5,44.6
-Signature,Ed25519,Classical,sign,1000,42.7,46.1,69.3,97.3,41.8
-Signature,Ed25519,Classical,verify,1000,116.65,123.59,163.6,239.1,116.0
-Signature,RSA-2048 (PSS),Classical,keygen,112,37918.15,45145.79,95006.4,109818.2,9386.8
-Signature,RSA-2048 (PSS),Classical,sign,1000,542.4,579.45,786.5,1058.7,525.9
-Signature,RSA-2048 (PSS),Classical,verify,1000,33.8,35.91,52.8,78.7,32.5
-Signature,RSA-3072 (PSS),Classical,keygen,26,205243.2,205686.16,428017.1,541533.8,21196.5
-Signature,RSA-3072 (PSS),Classical,sign,1000,1823.0,2073.47,2919.5,5466.4,1577.6
-Signature,RSA-3072 (PSS),Classical,verify,1000,50.3,59.11,101.6,124.8,47.7
+KEM,ML-KEM-768,Post-quantum,keygen,1000,238.6,252.86,331.3,401.4,224.0
+KEM,ML-KEM-768,Post-quantum,encaps,1000,53.1,57.65,95.5,124.5,50.2
+KEM,ML-KEM-768,Post-quantum,decaps,1000,79.5,83.58,118.2,165.0,75.2
+KEM,ML-KEM-1024,Post-quantum,keygen,1000,319.0,337.83,427.6,550.1,310.4
+KEM,ML-KEM-1024,Post-quantum,encaps,1000,67.6,74.2,112.4,151.1,67.3
+KEM,ML-KEM-1024,Post-quantum,decaps,1000,100.5,109.35,152.6,210.9,98.1
+KEM,X25519,Classical,keygen,1000,47.7,50.51,76.1,103.4,45.2
+KEM,X25519,Classical,encaps,1000,83.3,87.74,130.4,171.7,78.9
+KEM,X25519,Classical,decaps,1000,35.4,38.92,57.9,80.9,35.2
+KEM,ECDH P-256,Classical,keygen,1000,26.7,28.61,43.3,60.8,23.9
+KEM,ECDH P-256,Classical,encaps,1000,84.4,91.66,134.3,184.5,81.9
+KEM,ECDH P-256,Classical,decaps,1000,94.2,99.4,147.2,189.6,87.1
+KEM,RSA-2048 (OAEP),Classical,keygen,93,45481.1,53972.75,102511.9,112755.7,12756.6
+KEM,RSA-2048 (OAEP),Classical,encaps,1000,29.8,32.32,51.5,66.3,26.8
+KEM,RSA-2048 (OAEP),Classical,decaps,1000,621.95,1125.5,2346.6,11490.9,525.9
+KEM,RSA-3072 (OAEP),Classical,keygen,26,157741.65,194350.8,384544.6,669224.7,34916.6
+KEM,RSA-3072 (OAEP),Classical,encaps,1000,48.9,62.27,97.3,126.7,46.8
+KEM,RSA-3072 (OAEP),Classical,decaps,1000,1848.4,2076.48,3418.2,5108.3,1607.9
+KEM,X25519 + ML-KEM-768,Hybrid,keygen,1000,292.35,343.54,455.7,705.3,270.6
+KEM,X25519 + ML-KEM-768,Hybrid,encaps,1000,146.3,176.52,261.2,467.5,139.9
+KEM,X25519 + ML-KEM-768,Hybrid,decaps,1000,128.6,163.2,250.8,348.6,124.7
+Signature,ML-DSA-44,Post-quantum,keygen,1000,107.3,128.16,199.0,304.7,102.0
+Signature,ML-DSA-44,Post-quantum,sign,1000,218.1,281.57,665.6,1058.9,105.3
+Signature,ML-DSA-44,Post-quantum,verify,1000,71.6,85.56,134.8,192.1,64.9
+Signature,ML-DSA-65,Post-quantum,keygen,1000,186.3,224.25,315.0,453.1,179.4
+Signature,ML-DSA-65,Post-quantum,sign,1000,343.85,446.89,963.4,2095.3,153.3
+Signature,ML-DSA-65,Post-quantum,verify,1000,115.7,140.7,223.9,333.1,107.5
+Signature,ML-DSA-87,Post-quantum,keygen,1000,256.05,318.23,473.0,728.0,234.1
+Signature,ML-DSA-87,Post-quantum,sign,1000,448.5,572.06,1166.3,2788.0,248.8
+Signature,ML-DSA-87,Post-quantum,verify,1000,199.9,245.59,340.7,589.3,184.1
+Signature,ECDSA P-256,Classical,keygen,1000,33.0,42.87,68.5,96.1,29.1
+Signature,ECDSA P-256,Classical,sign,1000,38.7,46.34,72.9,100.4,36.0
+Signature,ECDSA P-256,Classical,verify,1000,80.2,98.14,152.2,265.8,76.8
+Signature,Ed25519,Classical,keygen,1000,47.7,61.26,92.7,136.2,47.1
+Signature,Ed25519,Classical,sign,1000,45.7,53.79,91.2,113.9,44.2
+Signature,Ed25519,Classical,verify,1000,125.55,151.68,217.2,337.5,118.7
+Signature,RSA-2048 (PSS),Classical,keygen,86,48189.8,58371.59,134803.2,161025.6,10341.9
+Signature,RSA-2048 (PSS),Classical,sign,1000,602.3,696.67,1029.0,2729.8,529.3
+Signature,RSA-2048 (PSS),Classical,verify,1000,30.0,36.95,63.9,86.7,29.4
+Signature,RSA-3072 (PSS),Classical,keygen,27,160180.8,186043.02,408138.6,460102.6,51186.1
+Signature,RSA-3072 (PSS),Classical,sign,1000,1859.1,2066.64,3326.3,4843.9,1654.5
+Signature,RSA-3072 (PSS),Classical,verify,1000,50.5,59.67,89.3,161.6,47.9
+Signature,ECDSA P-256 + ML-DSA-44,Hybrid,keygen,1000,139.2,167.46,240.0,347.0,126.9
+Signature,ECDSA P-256 + ML-DSA-44,Hybrid,sign,1000,275.45,369.46,759.9,1608.9,139.8
+Signature,ECDSA P-256 + ML-DSA-44,Hybrid,verify,1000,163.7,207.73,320.1,452.4,148.5
