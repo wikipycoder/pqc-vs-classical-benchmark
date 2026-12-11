@@ -11,11 +11,13 @@ Two families are covered:
     - ML-KEM-768, ML-KEM-1024           (post-quantum, NIST FIPS 203)
     - X25519, ECDH P-256                 (classical, used as a DH-based KEM)
     - RSA-2048, RSA-3072 with OAEP       (classical, RSA-KEM style)
+    - X25519 + ML-KEM-768                (hybrid)
 
 * Digital signatures: keygen -> sign -> verify
     - ML-DSA-44, ML-DSA-65, ML-DSA-87    (post-quantum, NIST FIPS 204)
     - ECDSA P-256, Ed25519               (classical)
     - RSA-2048, RSA-3072 with PSS        (classical)
+    - ECDSA P-256 + ML-DSA-44            (hybrid / composite)
 
 Sizes are reported in their most compact standard encoding, which is how they
 would travel inside a bandwidth-limited message (for example ECDSA as raw r||s
@@ -24,6 +26,7 @@ and P-256 public keys as compressed points, as in IEEE 1609.2 / ETSI ITS).
 
 from __future__ import annotations
 
+import hashlib
 import os
 from dataclasses import dataclass
 from typing import Callable
@@ -60,7 +63,7 @@ COMPRESSED = serialization.PublicFormat.CompressedPoint
 @dataclass
 class KEM:
     name: str
-    family: str             # "Post-quantum" or "Classical"
+    family: str             # "Post-quantum", "Classical" or "Hybrid"
     quantum_safe: bool
     nist_level: str         # approximate security category
     keygen: Callable        # () -> (private, public)
@@ -144,6 +147,43 @@ def _rsa_kem(bits, level):
     )
 
 
+# Hybrid: X25519 + ML-KEM-768. Both run, and the two shared secrets are
+# hashed together (same idea as X-Wing / X25519MLKEM768), so an attacker has
+# to break both to get the key.
+_XWING_LABEL = b"pqc-bench-hybrid-v1"
+
+
+def _hybrid_keygen():
+    msk = mlkem.MLKEM768PrivateKey.generate()
+    xsk = x25519.X25519PrivateKey.generate()
+    return (msk, xsk), (msk.public_key(), xsk.public_key())
+
+
+def _hybrid_combine(ss_m, ss_x, ct_x, pk_x):
+    return hashlib.sha3_256(ss_m + ss_x + ct_x + pk_x + _XWING_LABEL).digest()
+
+
+def _hybrid_encaps(pk):
+    mpk, xpk = pk
+    ss_m, ct_m = mpk.encapsulate()
+    ss_x, ct_x = _x25519_encaps(xpk)
+    pk_x = xpk.public_bytes(RAW, RAW_PUB)
+    return _hybrid_combine(ss_m, ss_x, ct_x, pk_x), ct_m + ct_x
+
+
+def _hybrid_decaps(sk, ct):
+    msk, xsk = sk
+    ct_m, ct_x = ct[:-32], ct[-32:]
+    ss_m = msk.decapsulate(ct_m)
+    ss_x = _x25519_decaps(xsk, ct_x)
+    pk_x = xsk.public_key().public_bytes(RAW, RAW_PUB)
+    return _hybrid_combine(ss_m, ss_x, ct_x, pk_x)
+
+
+def _hybrid_pk_bytes(pk):
+    return pk[0].public_bytes_raw() + pk[1].public_bytes(RAW, RAW_PUB)
+
+
 KEMS = [
     _mlkem(mlkem.MLKEM768PrivateKey, "ML-KEM-768", "3"),
     _mlkem(mlkem.MLKEM1024PrivateKey, "ML-KEM-1024", "5"),
@@ -157,6 +197,9 @@ KEMS = [
         pk_bytes=lambda pk: pk.public_bytes(X962, COMPRESSED)),
     _rsa_kem(2048, "<1 (classical)"),
     _rsa_kem(3072, "~1 (classical)"),
+    KEM("X25519 + ML-KEM-768", "Hybrid", True, "3",
+        keygen=_hybrid_keygen, encaps=_hybrid_encaps, decaps=_hybrid_decaps,
+        pk_bytes=_hybrid_pk_bytes),
 ]
 
 
@@ -203,6 +246,27 @@ def _rsa_sig(bits, level):
     )
 
 
+# Composite signature: ECDSA P-256 and ML-DSA-44 both sign the message and
+# both must verify. Still valid if either algorithm is broken.
+def _comp_keygen():
+    e = ec.generate_private_key(ec.SECP256R1())
+    d = mldsa.MLDSA44PrivateKey.generate()
+    return (e, d), (e.public_key(), d.public_key())
+
+
+def _comp_sign(sk, msg):
+    return _ecdsa_sign(sk[0], msg) + sk[1].sign(msg)
+
+
+def _comp_verify(pk, sig, msg):
+    _ecdsa_verify(pk[0], sig[:64], msg)
+    pk[1].verify(sig[64:], msg)
+
+
+def _comp_pk_bytes(pk):
+    return pk[0].public_bytes(X962, COMPRESSED) + pk[1].public_bytes_raw()
+
+
 SIGNATURES = [
     _mldsa(mldsa.MLDSA44PrivateKey, "ML-DSA-44", "2"),
     _mldsa(mldsa.MLDSA65PrivateKey, "ML-DSA-65", "3"),
@@ -218,4 +282,7 @@ SIGNATURES = [
               pk_bytes=lambda pk: pk.public_bytes(RAW, RAW_PUB)),
     _rsa_sig(2048, "<1 (classical)"),
     _rsa_sig(3072, "~1 (classical)"),
+    Signature("ECDSA P-256 + ML-DSA-44", "Hybrid", True, "2",
+              keygen=_comp_keygen, sign=_comp_sign, verify=_comp_verify,
+              pk_bytes=_comp_pk_bytes),
 ]

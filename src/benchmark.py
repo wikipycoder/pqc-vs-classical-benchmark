@@ -72,7 +72,7 @@ def run(iterations: int, budget: float):
     timings, sizes = [], []
 
     for k in KEMS:
-        print(f"  KEM  {k.name:<18}", end="", flush=True)
+        print(f"  KEM  {k.name:<24}", end="", flush=True)
         sk, pk = k.keygen()
         ss, ct = k.encaps(pk)
         ops = {
@@ -93,7 +93,7 @@ def run(iterations: int, budget: float):
                       "ciphertext_or_signature_bytes": len(ct)})
 
     for g in SIGNATURES:
-        print(f"  SIG  {g.name:<18}", end="", flush=True)
+        print(f"  SIG  {g.name:<24}", end="", flush=True)
         sk, pk = g.keygen()
         sig = g.sign(sk, MESSAGE)
         ops = {

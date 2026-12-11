@@ -48,7 +48,8 @@ ASSUMPTIONS = {
 }
 
 # Only the signature algorithms relevant to V2X are analysed
-ALGOS = ["ECDSA P-256", "Ed25519", "ML-DSA-44", "ML-DSA-65", "ML-DSA-87"]
+ALGOS = ["ECDSA P-256", "Ed25519", "ML-DSA-44", "ML-DSA-65", "ML-DSA-87",
+         "ECDSA P-256 + ML-DSA-44"]
 
 
 def load(path):
@@ -144,10 +145,10 @@ def main():
     write_csv(os.path.join(RESULTS, "v2x_intersection_load.csv"),
               load_rows, note)
 
-    print(f"{'Algorithm':<13}{'sig':>6}{'msg+digest':>12}{'msg+cert':>10}"
+    print(f"{'Algorithm':<25}{'sig':>6}{'msg+digest':>12}{'msg+cert':>10}"
           f"{'avg':>8}{'overhead':>10}{'fits 1500B':>12}")
     for m in msgs:
-        print(f"{m['algorithm']:<13}{m['signature_bytes']:>6}"
+        print(f"{m['algorithm']:<25}{m['signature_bytes']:>6}"
               f"{m['msg_with_digest_bytes']:>12}"
               f"{m['msg_with_certificate_bytes']:>10}"
               f"{m['avg_msg_bytes']:>8}{m['security_overhead_pct']:>9}%"
@@ -155,7 +156,7 @@ def main():
     print("\nAt 100 vehicles:")
     for r in load_rows:
         if r["vehicles"] == 100:
-            print(f"  {r['algorithm']:<13} channel {r['channel_utilisation_pct']:>6}%"
+            print(f"  {r['algorithm']:<25} channel {r['channel_utilisation_pct']:>6}%"
                   f"   verify CPU {r['verify_cpu_pct_one_core']:>6}% of a core"
                   f"   sign+verify p99 {r['sign_plus_verify_p99_ms']} ms")
     print("Saved results/v2x_message_sizes.csv, results/v2x_intersection_load.csv")

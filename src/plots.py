@@ -15,9 +15,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RESULTS = os.path.join(HERE, "..", "results")
 FIG = os.path.join(RESULTS, "figures")
 
-PQ, CL = "#257de0", "#f47230"          # post-quantum blue, classical orange
+PQ, CL, HY = "#257de0", "#f47230", "#00b894"   # post-quantum, classical, hybrid
 INK, INK2, GRID = "#1f1f1f", "#6b6b6b", "#e7e7e7"
-COLOR = {"Post-quantum": PQ, "Classical": CL}
+COLOR = {"Post-quantum": PQ, "Classical": CL, "Hybrid": HY}
 
 plt.rcParams.update({
     "font.size": 10, "axes.edgecolor": INK2, "axes.labelcolor": INK,
@@ -32,10 +32,16 @@ def read(name):
         return list(csv.DictReader(l for l in f if not l.startswith("#")))
 
 
-def legend(ax, loc="lower right"):
-    ax.legend(handles=[Patch(color=PQ, label="Post-quantum"),
-                       Patch(color=CL, label="Classical")],
+def legend(ax, loc="lower right", families=("Post-quantum", "Classical",
+                                              "Hybrid")):
+    ax.legend(handles=[Patch(color=COLOR[f], label=f) for f in families],
               frameon=False, loc=loc)
+
+
+def fig_legend(fig, families=("Post-quantum", "Classical", "Hybrid")):
+    fig.legend(handles=[Patch(color=COLOR[f], label=f) for f in families],
+               frameon=False, loc="lower center", ncol=len(families),
+               bbox_to_anchor=(0.5, -0.13))
 
 
 def fmt_us(v):
@@ -65,7 +71,8 @@ def hbars(ax, names, values, families, fmt, log=False):
 
 def sizes_chart():
     rows = read("sizes.csv")
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.2))
+    fig, axes = plt.subplots(1, 2, figsize=(13, 4.2))
+    fig.subplots_adjust(wspace=0.55)
     for ax, typ, title in [
         (axes[0], "KEM", "Key exchange: public key + ciphertext (bytes)"),
         (axes[1], "Signature", "Signatures: signature size (bytes)"),
@@ -79,7 +86,7 @@ def sizes_chart():
         hbars(ax, [x["algorithm"] for x in r], vals, [x["family"] for x in r],
               lambda v: f"{v:,} B")
         ax.set_title(title, loc="left")
-    legend(axes[1])
+    fig_legend(fig)
     fig.suptitle("Post-quantum algorithms send much more data",
                  x=0.01, ha="left", fontsize=13, fontweight="bold")
     fig.savefig(os.path.join(FIG, "sizes.png"))
@@ -96,7 +103,7 @@ def timing_chart(typ, ops, fname, title):
               fmt_us, log=True)
         ax.set_title(op, loc="left")
         ax.set_xlabel("median time (log scale)", color=INK2)
-    legend(axes[-1])
+    fig_legend(fig)
     fig.suptitle(title, x=0.01, ha="left", fontsize=13, fontweight="bold")
     fig.savefig(os.path.join(FIG, fname))
     plt.close(fig)
@@ -123,7 +130,7 @@ def v2x_load_chart():
     algos = list(dict.fromkeys(r["algorithm"] for r in rows))
     styles = ["-", "--", ":"]
     fig, ax = plt.subplots(figsize=(9, 4.6))
-    seen = {"Post-quantum": 0, "Classical": 0}
+    seen = {"Post-quantum": 0, "Classical": 0, "Hybrid": 0}
     ends = []
     for a in algos:
         r = [x for x in rows if x["algorithm"] == a]
@@ -138,12 +145,15 @@ def v2x_load_chart():
     # direct labels at line ends; classical lines overlap, so merge them
     labelled = {}
     for y, a in ends:
-        key = round(y)
-        labelled.setdefault(key, []).append(a)
-    for y, names in labelled.items():
-        # nudge the label off the 100% reference line if it sits on it
+        labelled.setdefault(round(y), []).append(a)
+    placed = []
+    for y in sorted(labelled):
+        # nudge off the 100% line, and keep labels at least 45 points apart
         ty = y - 60 if abs(y - 100) < 40 else y
-        ax.text(208, ty, " / ".join(names), va="center", fontsize=8.5,
+        if placed and ty - placed[-1] < 45:
+            ty = placed[-1] + 45
+        placed.append(ty)
+        ax.text(208, ty, " / ".join(labelled[y]), va="center", fontsize=8.5,
                 color=INK)
     ax.axhline(100, color=INK, linewidth=1, linestyle="--")
     ax.text(55, 125, "100% = channel full", fontsize=8.5, color=INK)
@@ -155,8 +165,8 @@ def v2x_load_chart():
     ax.set_axisbelow(True)
     ax.set_title("Estimated radio channel load from signed safety messages "
                  "(10 Hz, 6 Mbps)", loc="left")
-    ax.legend(handles=[Patch(color=PQ, label="Post-quantum"),
-                       Patch(color=CL, label="Classical")],
+    fams = list(dict.fromkeys(r["family"] for r in rows))
+    ax.legend(handles=[Patch(color=COLOR[f], label=f) for f in fams],
               frameon=False, loc="upper left", bbox_to_anchor=(0, 0.93))
     fig.savefig(os.path.join(FIG, "v2x_channel_load.png"))
     plt.close(fig)
@@ -222,6 +232,37 @@ def summary_chart():
     return dict(zip(names, vals))
 
 
+def mitigation_chart():
+    rows = read("mitigation.csv")
+    fig, ax = plt.subplots(figsize=(10, 3.9))
+    names = [r["scheme"] for r in rows]
+    vals = [float(r["load_pct_100_vehicles"]) for r in rows]
+    y = list(range(len(rows)))
+    ax.barh(y, vals, color=[COLOR[r["family"]] for r in rows], height=0.6,
+            edgecolor="white", linewidth=2)
+    ax.set_yticks(y, names)
+    ax.invert_yaxis()
+    ax.axvline(100, color=INK, linewidth=1, linestyle="--")
+    ax.text(103, 0.5, "channel full", fontsize=8.5, color=INK, va="center")
+    for i, r in enumerate(rows):
+        d = float(r["extra_auth_delay_ms"])
+        lab = f"{vals[i]:.0f}%"
+        if d:
+            lab += f"   (+{d:.0f} ms before a message can be trusted)"
+        x = 106 if 85 < vals[i] <= 100 else vals[i] + 6
+        ax.text(x, i, lab, va="center", fontsize=8.5, color=INK)
+    ax.set_xlim(0, max(vals) * 1.55)
+    ax.tick_params(axis="y", length=0)
+    ax.grid(axis="x", color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.set_xlabel("estimated channel load with 100 vehicles (%)", color=INK2)
+    ax.set_title("Fixing the size problem: signing once per second helps a lot, "
+                 "but adds 100 ms delay", loc="left")
+    legend(ax, families=("Post-quantum", "Classical"))
+    fig.savefig(os.path.join(FIG, "mitigation.png"))
+    plt.close(fig)
+
+
 def main():
     os.makedirs(FIG, exist_ok=True)
     sizes_chart()
@@ -232,6 +273,8 @@ def main():
                  "Signature speed: ML-DSA signs slower, verifies about as fast as ECDSA")
     v2x_message_chart()
     v2x_load_chart()
+    if os.path.exists(os.path.join(RESULTS, "mitigation.csv")):
+        mitigation_chart()
     summary_chart()
     print("Saved charts to results/figures/")
 
