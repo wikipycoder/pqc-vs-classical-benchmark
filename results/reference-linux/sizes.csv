@@ -1,0 +1,14 @@
+type,algorithm,family,quantum_safe,nist_level,public_key_bytes,ciphertext_or_signature_bytes
+KEM,ML-KEM-768,Post-quantum,True,3,1184,1088
+KEM,ML-KEM-1024,Post-quantum,True,5,1568,1568
+KEM,X25519,Classical,False,~1 (classical),32,32
+KEM,ECDH P-256,Classical,False,~1 (classical),33,33
+KEM,RSA-2048 (OAEP),Classical,False,<1 (classical),256,256
+KEM,RSA-3072 (OAEP),Classical,False,~1 (classical),384,384
+Signature,ML-DSA-44,Post-quantum,True,2,1312,2420
+Signature,ML-DSA-65,Post-quantum,True,3,1952,3309
+Signature,ML-DSA-87,Post-quantum,True,5,2592,4627
+Signature,ECDSA P-256,Classical,False,~1 (classical),33,64
+Signature,Ed25519,Classical,False,~1 (classical),32,64
+Signature,RSA-2048 (PSS),Classical,False,<1 (classical),256,256
+Signature,RSA-3072 (PSS),Classical,False,~1 (classical),384,384

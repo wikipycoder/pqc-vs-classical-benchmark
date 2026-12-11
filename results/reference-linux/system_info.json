@@ -1,0 +1,13 @@
+{
+  "date_utc": "2026-12-11T09:36:53+00:00",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "cpu_count": 2,
+  "cryptography": "50.0.1",
+  "openssl": "OpenSSL 4.0.2 25 Aug 2026",
+  "iterations_per_op": 1000,
+  "time_budget_s_per_op": 5.0,
+  "signed_message_bytes": 300
+}

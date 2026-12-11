@@ -1,0 +1,7 @@
+# assumptions: payload_bytes=300; header_bytes=20; digest_bytes=8; cert_metadata_bytes=50; msg_rate_hz=10; certs_per_second=1; packet_limit_bytes=1500; channel_rate_mbps=6.0; latency_budget_ms=100.0; vehicle_counts=[20, 50, 100, 200]
+algorithm,family,signature_bytes,public_key_bytes,certificate_bytes,msg_with_digest_bytes,msg_with_certificate_bytes,avg_msg_bytes,security_overhead_pct,fits_one_packet_with_cert
+ML-DSA-44,Post-quantum,2420,1312,3782,2748,6522,3125.4,90.4,False
+ML-DSA-65,Post-quantum,3309,1952,5311,3637,8940,4167.3,92.8,False
+ML-DSA-87,Post-quantum,4627,2592,7269,4955,12216,5681.1,94.7,False
+ECDSA P-256,Classical,64,33,147,392,531,405.9,26.1,True
+Ed25519,Classical,64,32,146,392,530,405.8,26.1,True
