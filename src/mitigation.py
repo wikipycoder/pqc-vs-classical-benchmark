@@ -6,7 +6,7 @@ v2x_analysis.py). Here I try two simple fixes and measure what they cost:
 
   1. Send the full certificate less often (every 5 s instead of every 1 s).
   2. Sign only once per second and protect the other messages with a cheap
-     HMAC, using a hash chain of keys (the TESLA idea, Perrig et al. 2002).
+     HMAC, using a hash chain of keys (the TESLA idea, Perrig et al. 2000).
 
 TESLA in short: the sender makes a chain of keys K10 -> K9 -> ... -> K0 where
 K(i-1) = H(K(i)). It signs K0 once with ML-DSA. Message i carries an HMAC made

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import math
 import os
 
 import matplotlib
@@ -224,9 +225,11 @@ def summary_chart():
     ax.set_axisbelow(True)
     ax.set_xlabel("post-quantum cost relative to classical (log scale)",
                   color=INK2)
-    fig.suptitle("Post-quantum cost at a glance: time within 5x of classical, "
-                 "size 12x to 38x larger", x=0.01, ha="left", fontsize=12.5,
-                 fontweight="bold")
+    t_max = math.ceil(max(v for n, v in items if n.startswith("TIME")))
+    sz = [v for n, v in items if n.startswith("SIZE")]
+    fig.suptitle(f"Post-quantum cost at a glance: time within {t_max}x of "
+                 f"classical, size {min(sz):.0f}x to {max(sz):.0f}x larger",
+                 x=0.01, ha="left", fontsize=12.5, fontweight="bold")
     fig.savefig(os.path.join(FIG, "summary.png"))
     plt.close(fig)
     return dict(zip(names, vals))
