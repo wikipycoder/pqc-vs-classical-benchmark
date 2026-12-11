@@ -6,7 +6,7 @@ authors:
   - family-names: Waqar
     given-names: Abdul
     affiliation: "Mehran University of Engineering and Technology (MUET), Jamshoro, Pakistan"
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-11
 license: MIT
 repository-code: "https://github.com/wikipycoder/pqc-vs-classical-benchmark"
