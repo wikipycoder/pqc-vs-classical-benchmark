@@ -1,22 +1,26 @@
 # assumptions: payload_bytes=300; header_bytes=20; digest_bytes=8; cert_metadata_bytes=50; msg_rate_hz=10; certs_per_second=1; packet_limit_bytes=1500; channel_rate_mbps=6.0; latency_budget_ms=100.0; vehicle_counts=[20, 50, 100, 200]
 algorithm,family,vehicles,offered_load_kbps,channel_utilisation_pct,verify_cpu_pct_one_core,sign_plus_verify_median_ms,sign_plus_verify_p99_ms,crypto_share_of_latency_budget_pct
-ML-DSA-44,Post-quantum,20,5000.6,83.3,1.67,0.43,1.63,1.63
-ML-DSA-44,Post-quantum,50,12501.6,208.4,4.3,0.43,1.63,1.63
-ML-DSA-44,Post-quantum,100,25003.2,416.7,8.69,0.43,1.63,1.63
-ML-DSA-44,Post-quantum,200,50006.4,833.4,17.46,0.43,1.63,1.63
-ML-DSA-65,Post-quantum,20,6667.7,111.1,2.61,0.681,3.175,3.17
-ML-DSA-65,Post-quantum,50,16669.2,277.8,6.72,0.681,3.175,3.17
-ML-DSA-65,Post-quantum,100,33338.4,555.6,13.58,0.681,3.175,3.17
-ML-DSA-65,Post-quantum,200,66676.8,1111.3,27.3,0.681,3.175,3.17
-ML-DSA-87,Post-quantum,20,9089.8,151.5,4.07,0.905,3.243,3.24
-ML-DSA-87,Post-quantum,50,22724.4,378.7,10.5,0.905,3.243,3.24
-ML-DSA-87,Post-quantum,100,45448.8,757.5,21.21,0.905,3.243,3.24
-ML-DSA-87,Post-quantum,200,90897.6,1515.0,42.64,0.905,3.243,3.24
-ECDSA P-256,Classical,20,649.4,10.8,1.19,0.084,0.125,0.13
-ECDSA P-256,Classical,50,1623.6,27.1,3.06,0.084,0.125,0.13
-ECDSA P-256,Classical,100,3247.2,54.1,6.19,0.084,0.125,0.13
-ECDSA P-256,Classical,200,6494.4,108.2,12.44,0.084,0.125,0.13
-Ed25519,Classical,20,649.3,10.8,1.62,0.112,0.149,0.15
-Ed25519,Classical,50,1623.2,27.1,4.18,0.112,0.149,0.15
-Ed25519,Classical,100,3246.4,54.1,8.44,0.112,0.149,0.15
-Ed25519,Classical,200,6492.8,108.2,16.97,0.112,0.149,0.15
+ML-DSA-44,Post-quantum,20,5000.6,83.3,1.67,0.437,1.745,1.75
+ML-DSA-44,Post-quantum,50,12501.6,208.4,4.31,0.437,1.745,1.75
+ML-DSA-44,Post-quantum,100,25003.2,416.7,8.71,0.437,1.745,1.75
+ML-DSA-44,Post-quantum,200,50006.4,833.4,17.5,0.437,1.745,1.75
+ML-DSA-65,Post-quantum,20,6667.7,111.1,2.56,0.707,2.519,2.52
+ML-DSA-65,Post-quantum,50,16669.2,277.8,6.61,0.707,2.519,2.52
+ML-DSA-65,Post-quantum,100,33338.4,555.6,13.36,0.707,2.519,2.52
+ML-DSA-65,Post-quantum,200,66676.8,1111.3,26.85,0.707,2.519,2.52
+ML-DSA-87,Post-quantum,20,9089.8,151.5,4.03,0.903,3.028,3.03
+ML-DSA-87,Post-quantum,50,22724.4,378.7,10.38,0.903,3.028,3.03
+ML-DSA-87,Post-quantum,100,45448.8,757.5,20.98,0.903,3.028,3.03
+ML-DSA-87,Post-quantum,200,90897.6,1515.0,42.16,0.903,3.028,3.03
+ECDSA P-256,Classical,20,649.4,10.8,1.19,0.084,0.135,0.13
+ECDSA P-256,Classical,50,1623.6,27.1,3.06,0.084,0.135,0.13
+ECDSA P-256,Classical,100,3247.2,54.1,6.18,0.084,0.135,0.13
+ECDSA P-256,Classical,200,6494.4,108.2,12.42,0.084,0.135,0.13
+Ed25519,Classical,20,649.3,10.8,1.64,0.113,0.166,0.17
+Ed25519,Classical,50,1623.2,27.1,4.22,0.113,0.166,0.17
+Ed25519,Classical,100,3246.4,54.1,8.52,0.113,0.166,0.17
+Ed25519,Classical,200,6492.8,108.2,17.13,0.113,0.166,0.17
+ECDSA P-256 + ML-DSA-44,Hybrid,20,5118.6,85.3,2.89,0.518,1.675,1.68
+ECDSA P-256 + ML-DSA-44,Hybrid,50,12796.4,213.3,7.46,0.518,1.675,1.68
+ECDSA P-256 + ML-DSA-44,Hybrid,100,25592.8,426.5,15.07,0.518,1.675,1.68
+ECDSA P-256 + ML-DSA-44,Hybrid,200,51185.6,853.1,30.29,0.518,1.675,1.68

@@ -5,6 +5,7 @@ KEM,X25519,Classical,False,~1 (classical),32,32
 KEM,ECDH P-256,Classical,False,~1 (classical),33,33
 KEM,RSA-2048 (OAEP),Classical,False,<1 (classical),256,256
 KEM,RSA-3072 (OAEP),Classical,False,~1 (classical),384,384
+KEM,X25519 + ML-KEM-768,Hybrid,True,3,1216,1120
 Signature,ML-DSA-44,Post-quantum,True,2,1312,2420
 Signature,ML-DSA-65,Post-quantum,True,3,1952,3309
 Signature,ML-DSA-87,Post-quantum,True,5,2592,4627
@@ -12,3 +13,4 @@ Signature,ECDSA P-256,Classical,False,~1 (classical),33,64
 Signature,Ed25519,Classical,False,~1 (classical),32,64
 Signature,RSA-2048 (PSS),Classical,False,<1 (classical),256,256
 Signature,RSA-3072 (PSS),Classical,False,~1 (classical),384,384
+Signature,ECDSA P-256 + ML-DSA-44,Hybrid,True,2,1345,2484
