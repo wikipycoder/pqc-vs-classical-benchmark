@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below."
+title: "PQC vs Classical Cryptography Benchmark with a V2X Intersection Case Study"
+type: software
+authors:
+  - family-names: Waqar
+    given-names: Abdul
+    affiliation: "Mehran University of Engineering and Technology (MUET), Jamshoro, Pakistan"
+version: 1.0.0
+date-released: 2026-12-11
+license: MIT
+repository-code: "https://github.com/wikipycoder/pqc-vs-classical-benchmark"
+keywords:
+  - post-quantum cryptography
+  - ML-KEM
+  - ML-DSA
+  - FIPS 203
+  - FIPS 204
+  - V2X
+  - cooperative intersection management
+  - benchmark
